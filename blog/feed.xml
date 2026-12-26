@@ -6,7 +6,15 @@
     <atom:link href="https://portfolio.kronos-nexus.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Essays and field notes — the culture and heritage of Tulu Nadu, the systems I build, and ideas worth thinking through properly. Researched and sourced.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 11:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 21:30:00 +0530</lastBuildDate>
+    <item>
+      <title>The Poison Seed That Spins</title>
+      <link>https://portfolio.kronos-nexus.com/blog/posts/buguri-a-top-from-a-poison-seed.html</link>
+      <guid isPermaLink="true">https://portfolio.kronos-nexus.com/blog/posts/buguri-a-top-from-a-poison-seed.html</guid>
+      <pubDate>Sat, 26 Dec 2026 21:30:00 +0530</pubDate>
+      <category>Culture &amp; Heritage</category>
+      <description>A childhood toy from Tulu Nadu — the buguri, a spinning top made from a poisonous nux vomica seed and a single rib off the coconut-leaf broom — and what it taught me about angular momentum and systems that fail gracefully.</description>
+    </item>
     <item>
       <title>The Closest Moon in Eight Years</title>
       <link>https://portfolio.kronos-nexus.com/blog/posts/cold-supermoon-2026.html</link>

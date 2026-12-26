@@ -348,6 +348,9 @@ a:hover { color: var(--accent); }
 @media (max-width: 560px) { .prose .fig-duo { grid-template-columns: 1fr; gap: 1.8rem; } }
 /* tall poster / story image — a centered column, not full width */
 .prose figure.poster-fig img { width: auto; max-width: 340px; margin-inline: auto; }
+/* inline looping video (e.g. a spinning top) */
+.prose figure video { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }
+.prose figure.spin-fig { max-width: 440px; margin-inline: auto; }
 .prose a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
 /* ---- Article footer ---- */
