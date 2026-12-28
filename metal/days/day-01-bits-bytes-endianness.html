@@ -497,7 +497,7 @@ a.rotate_left(3)  <span class="c">// ROTATE: 101 comes back around on the right<
             <h4>Width is a real constraint</h4>
             <pre><span class="n">1u64</span> &lt;&lt; <span class="n">63</span>     <span class="c">// fine — lands on the top bit of 64</span>
 <span class="n">1u32</span> &lt;&lt; <span class="n">31</span>     <span class="c">// fine — lands on the top bit of 32</span>
-<span class="n">1u32</span> &lt;&lt; <span class="n">32</span>     <span class="c">// PANIC in debug: shift amount ≥ width</span>
+<span class="n">1u32</span> &lt;&lt; <span class="n">32</span>     <span class="c">// doesn't compile — shift amount ≥ width</span>
 <span class="n">1u32</span> &lt;&lt; <span class="n">63</span>     <span class="c">// PANIC — meaningless in a 32-bit value</span></pre>
             <p>In Python, <code>1 &lt;&lt; 63</code> and <code>1 &lt;&lt; 6300</code> both just work, because the integer
                 grows to fit. In C the same shift is undefined behaviour, which is worse than a panic: the
