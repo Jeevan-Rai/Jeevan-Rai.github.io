@@ -2,7 +2,7 @@
 // Cards start tilted back and settle flat like a plate landing. Add data-reveal to anything to include it, data-reveal="off" to leave it out.
 import { motion } from './core.js';
 
-const CARDS = '.card, .post-card, .day-row, .rules > div, .tl > div, .groups > div, .stats > div, .rooms > div, .photos > a, .gal figure, .graph, .kronos, .show, .flowline li, .end, [data-reveal]:not([data-reveal=off])';
+const CARDS = '.card, .post-card, .day-row, .rules > div, .tl > div, .groups > div, .stats > div, .rooms > div, .gal figure, .graph, .kronos, .show, .flowline li, .end, [data-reveal]:not([data-reveal=off])';
 const LINES = '.sec > h2, .sec > .in, .head, .mission > *, .case, .step > *, .phase-head, .phase > p, .prose > h2, .prose > figure, .prose > .fig-duo, .prose > blockquote, .callout, .script-card, .note';
 const ease = 'cubic-bezier(.16, .84, .3, 1)';
 
@@ -23,7 +23,7 @@ if (motion.run) {
 }
 
 // cards lean towards the pointer
-const LEAN = '.card, .post-card, a.day-row, .photos > a, .tl > div, .rules > div, .gal figure';
+const LEAN = '.card, .post-card, a.day-row, .tl > div, .rules > div, .gal figure';
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let cur;
   const rest = () => { if (cur) { cur.style.transform = ''; cur = null; } };
