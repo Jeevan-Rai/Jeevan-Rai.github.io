@@ -16,13 +16,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://portfolio.kronos-nexus.com/metal/">
     <meta name="robots" content="index, follow">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="metal.css">
+    <link rel="preload" href="/assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#141b2b">
+    <meta property="og:site_name" content="Jeevan P Rai">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="module" src="/assets/js/site.js"></script>
+    <meta property="og:image" content="https://portfolio.kronos-nexus.com/assets/img/og/metal.jpg">
 </head>
 
 <body>
@@ -47,6 +48,10 @@
                 <div><b>100</b>problems</div>
                 <div><b>2</b>languages</div>
             </div>
+            <div class="chip-scene" data-scene="chip" data-text="TO THE METAL">
+                <svg viewBox="0 0 640 560" role="img" aria-label="A byte on a chip, spelling To the Metal one letter at a time in binary"></svg>
+                <button type="button" data-motion>Pause motion</button>
+            </div>
         </section>
 
         <section class="phase">
@@ -68,7 +73,7 @@
                 <span class="rng">Days 1–7</span>
             </div>
             <p>How anything is stored. Bits, integers, floats, text — and a single variable followed all the way down to its address in memory.</p>
-            <a class="day-row" href="days/day-01-bits-bytes-endianness.html">
+            <a class="day-row" href="/metal/days/day-01-bits-bytes-endianness">
                 <span class="dn">01</span>
                 <div class="dbody"><h3>Bits, bytes &amp; endianness</h3><p>Binary, octal and hex from first principles. Every bitwise operator with worked column arithmetic, the idiom table, two's-complement tricks, and why byte order exists.</p></div>
                 <span class="st live">Live</span>

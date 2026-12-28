@@ -9,26 +9,31 @@
     <meta name="description" content="Read Jeevan P Rai's writing as a book — a field notebook of Tulu Nadu heritage, systems, and ideas.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://portfolio.kronos-nexus.com/blog/">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-        rel="stylesheet">
+    <meta name="theme-color" content="#141b2b">
     <style>
+@font-face{font-family:'Red Hat Display';src:url(/assets/fonts/red-hat-display.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Red Hat Display';src:url(/assets/fonts/red-hat-display-ext.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Red Hat Text';src:url(/assets/fonts/red-hat-text.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Red Hat Text';src:url(/assets/fonts/red-hat-text-ext.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Literata';src:url(/assets/fonts/literata.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Literata';src:url(/assets/fonts/literata-ext.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Literata';src:url(/assets/fonts/literata-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Literata';src:url(/assets/fonts/literata-italic-ext.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'RH Fallback';src:local('Arial');size-adjust:99%;ascent-override:98%;descent-override:26%}
+
         :root {
-            --ink: #0a0b0d;
-            --ink-2: #0d0f12;
-            --panel: #131519;
+            --ink: #141b2b;
+            --ink-2: #101623;
+            --panel: #1c2539;
             --line: rgba(255, 255, 255, 0.09);
-            --text: #edeef1;
-            --muted: #9096a1;
-            --accent: #7c8aff;
-            --accent-2: #a7b0ff;
+            --text: #f0ece4;
+            --muted: #b4bfd2;
+            --accent: #f1dfc0;
+            --accent-2: #f1dfc0;
             --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-            --serif: 'Lora', Georgia, serif;
+            --font-display: 'Red Hat Display', 'RH Fallback', system-ui, sans-serif;
+            --font-mono: 'Red Hat Text', 'RH Fallback', system-ui, sans-serif;
+            --serif: 'Literata', Georgia, serif;
             /* paper */
             --paper: #f2ebdc;
             --paper-2: #ece3d0;
@@ -61,8 +66,8 @@
             justify-content: space-between;
             gap: 1rem;
             padding: 14px 18px;
-            border-bottom: 1px solid var(--line);
-            background: rgba(10, 11, 13, 0.6);
+            border-bottom: 0;
+            background: transparent;
             backdrop-filter: blur(12px);
         }
         .brand {
@@ -205,7 +210,7 @@
         }
         .book.open .cover { transform: rotateY(-178deg); pointer-events: none; }
         .cover .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: linear-gradient(90deg, rgba(0,0,0,0.5), transparent); }
-        .cover .c-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+        .cover .c-eyebrow { font-family: var(--font-mono); font-size: 0.7rem;  color: var(--accent); margin-bottom: 20px; }
         .cover h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 1.02; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff, var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .cover .c-by { margin-top: 18px; font-family: var(--serif); font-style: italic; color: var(--muted); }
         .cover .c-foil { width: 54px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); margin: 22px auto; border-radius: 2px; }
@@ -268,11 +273,12 @@
 </head>
 
 <body>
-    <div class="topbar">
-        <a href="/#top" class="brand"><span class="dot"></span>jeevan-rai.systems</a>
+    <header class="topbar">
+        <a href="/#top" class="brand">Jeevan P Rai</a>
         <a href="/blog/" class="back" id="back-btn">← back to writing</a>
-    </div>
+    </header>
 
+    <main style="display:contents">
     <div class="stage">
         <div class="book closed" id="book">
             <!-- static spread -->
@@ -302,6 +308,7 @@
         <span class="counter" id="counter">Closed</span>
         <button class="nav-btn" id="next" aria-label="Next page" disabled>›</button>
     </div>
+    </main>
 
     <script>
         (function () {
@@ -309,29 +316,29 @@
 
             // ---- content ----
             var chapters = [
-                { t: "Why I'm writing this", m: "Aug 19 · meta", u: "posts/why-i-write.html",
+                { t: "Why I'm writing this", m: "Aug 19 · meta", u: "/blog/posts/why-i-write",
                   e: "A home for the things I want to understand properly and say in my own words — where I come from, what I build, and whatever else earns the effort." },
-                { t: "Tulunad Heritage: The Land of Daivas", m: "Aug 19 · heritage", u: "posts/tulunad-heritage-land-of-daivas.html",
+                { t: "Tulunad Heritage: The Land of Daivas", m: "Aug 19 · heritage", u: "/blog/posts/tulunad-heritage-land-of-daivas",
                   e: "A deep, sourced dive into Tulu Nadu — Bhuta Kola and the Daivas, Nagaradhane, the Aati rituals, and the endangered Tulu-Tigalari script." },
-                { t: "Aati: The Month With No Gods", m: "Aug 20 · heritage", u: "posts/aati-the-month-with-no-gods.html",
+                { t: "Aati: The Month With No Gods", m: "Aug 20 · heritage", u: "/blog/posts/aati-the-month-with-no-gods",
                   e: "The one month the Tulu calendar goes silent — the forbidden monsoon month, its wild medicine, and the bitter dawn ritual of Aati Amavasya." },
-                { t: "Nagara Panchami: The Forest We Never Cut", m: "Aug 20 · heritage", u: "posts/nagara-panchami-the-forest-we-never-cut.html",
+                { t: "Nagara Panchami: The Forest We Never Cut", m: "Aug 20 · heritage", u: "/blog/posts/nagara-panchami-the-forest-we-never-cut",
                   e: "Every Tuluva family keeps a patch of forest it will never cut — the serpent's grove. A religion that made conservation sacred." },
-                { t: "Dasara in Tulu Nadu: The Goddess Who Rides a Tiger", m: "Oct 20 · heritage", u: "posts/dasara-in-tulu-nadu.html",
+                { t: "Dasara in Tulu Nadu: The Goddess Who Rides a Tiger", m: "Oct 20 · heritage", u: "/blog/posts/dasara-in-tulu-nadu",
                   e: "How the coast keeps Dasara — Sharada's nine nights, the Gombe dolls, the day we worship our tools, Vijayadashami, and the tigers in the streets." },
-                { t: "Pili Vesha: The Tiger in the Streets", m: "Oct 20 · heritage", u: "posts/pili-vesha-the-tiger-dance.html",
+                { t: "Pili Vesha: The Tiger in the Streets", m: "Oct 20 · heritage", u: "/blog/posts/pili-vesha-the-tiger-dance",
                   e: "Why men paint themselves as tigers and dance through the coast's streets during Dasara — the drums, the paint, the acrobatics, and the vow behind it." },
-                { t: "Deepavali in Tulu Nadu: The King We Invite Home", m: "Nov 18 · heritage", u: "posts/deepavali-in-tulu-nadu.html",
+                { t: "Deepavali in Tulu Nadu: The King We Invite Home", m: "Nov 18 · heritage", u: "/blog/posts/deepavali-in-tulu-nadu",
                   e: "Thudar Parba on the coast — the pre-dawn oil bath, the year's dead fed first, Lakshmi's night, and Bali Padyami: the king we call home each year with conditions we know can never be met." },
-                { t: "My Ancestors' Alphabet Just Became Code", m: "Aug 20 · heritage × tech", u: "posts/my-ancestors-alphabet-became-code.html",
+                { t: "My Ancestors' Alphabet Just Became Code", m: "Aug 20 · heritage × tech", u: "/blog/posts/my-ancestors-alphabet-became-code",
                   e: "Every letter is secretly a number. How the endangered Tulu-Tigalari script earned a permanent place in Unicode — where my two worlds meet." },
-                { t: "My House Was Whispering to Strangers", m: "Aug 20 · technology", u: "posts/my-house-was-whispering-to-strangers.html",
+                { t: "My House Was Whispering to Strangers", m: "Aug 20 · technology", u: "/blog/posts/my-house-was-whispering-to-strangers",
                   e: "A story about DNS, control, and the evening I found my ad-blocker was a scarecrow — on Pi-hole, unbound, and taking back my network." },
-                { t: "A Cloud of My Own", m: "Aug 21 · technology", u: "posts/a-cloud-of-my-own.html",
+                { t: "A Cloud of My Own", m: "Aug 21 · technology", u: "/blog/posts/a-cloud-of-my-own",
                   e: "Most people rent the cloud. I built one in the corner of my room. On ownership, control, and learning how the internet actually works." },
-                { t: "The Closest Moon in Eight Years", m: "Dec 26 · field notes", u: "posts/cold-supermoon-2026.html",
+                { t: "The Closest Moon in Eight Years", m: "Dec 26 · field notes", u: "/blog/posts/cold-supermoon-2026",
                   e: "Notes under the 2026 Cold Supermoon — the closest full Moon since 2018, and the quiet truth about what a supermoon actually looks like, and what it's really for." },
-                { t: "The Poison Seed That Spins", m: "Dec 26 · heritage", u: "posts/buguri-a-top-from-a-poison-seed.html",
+                { t: "The Poison Seed That Spins", m: "Dec 26 · heritage", u: "/blog/posts/buguri-a-top-from-a-poison-seed",
                   e: "A buguri made from a poisonous nux vomica seed and a rib off the coconut-leaf broom — a childhood toy from Tulu Nadu, and the oldest lesson in graceful degradation I know." }
             ];
 
@@ -342,7 +349,7 @@
             pages.push('<div class="paper title-page"><div class="eyebrow">A field notebook</div>' +
                 '<h1>Notes from<br>the lab</h1><div class="rule"></div>' +
                 '<div class="by">Heritage, systems &amp; ideas<br>— Jeevan P Rai</div></div>');
-            var toc = '<div class="paper toc"><h2>Contents</h2><div class="lead">Seven pieces. Turn the pages, or tap a title to read.</div><ol>';
+            var toc = '<div class="paper toc"><h2>Contents</h2><div class="lead">Turn the pages, or tap a title to read.</div><ol>';
             chapters.forEach(function (c) { toc += '<li><a href="' + c.u + '">' + esc(c.t) + '</a></li>'; });
             toc += '</ol></div>';
             pages.push(toc);

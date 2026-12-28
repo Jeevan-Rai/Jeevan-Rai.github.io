@@ -17,13 +17,15 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://portfolio.kronos-nexus.com/blog/">
     <meta name="robots" content="index, follow">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="blog.css">
+    <link rel="preload" href="/assets/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#141b2b">
+    <meta property="og:site_name" content="Jeevan P Rai">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="module" src="/assets/js/site.js"></script>
+    <meta property="og:image" content="https://portfolio.kronos-nexus.com/assets/img/og/writing.jpg">
+    <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Blog","name":"Writing by Jeevan P Rai","url":"https://portfolio.kronos-nexus.com/blog/","author":{"@type":"Person","@id":"https://portfolio.kronos-nexus.com/#me","name":"Jeevan P Rai","url":"https://portfolio.kronos-nexus.com/"},"blogPost":[{"@type":"BlogPosting","headline":"The Poison Seed That Spins","url":"https://portfolio.kronos-nexus.com/blog/posts/buguri-a-top-from-a-poison-seed","datePublished":"2026-12-26"},{"@type":"BlogPosting","headline":"The Closest Moon in Eight Years","url":"https://portfolio.kronos-nexus.com/blog/posts/cold-supermoon-2026","datePublished":"2026-12-26"},{"@type":"BlogPosting","headline":"Deepavali in Tulu Nadu: The King We Invite Home","url":"https://portfolio.kronos-nexus.com/blog/posts/deepavali-in-tulu-nadu","datePublished":"2026-11-18"},{"@type":"BlogPosting","headline":"Dasara in Tulu Nadu: The Goddess Who Rides a Tiger","url":"https://portfolio.kronos-nexus.com/blog/posts/dasara-in-tulu-nadu","datePublished":"2026-10-20"},{"@type":"BlogPosting","headline":"Pili Vesha: The Tiger in the Streets","url":"https://portfolio.kronos-nexus.com/blog/posts/pili-vesha-the-tiger-dance","datePublished":"2026-10-20"},{"@type":"BlogPosting","headline":"A Cloud of My Own","url":"https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own","datePublished":"2026-08-21"},{"@type":"BlogPosting","headline":"My Ancestors' Alphabet Just Became Code","url":"https://portfolio.kronos-nexus.com/blog/posts/my-ancestors-alphabet-became-code","datePublished":"2026-08-20"},{"@type":"BlogPosting","headline":"Nagara Panchami: The Forest We Never Cut","url":"https://portfolio.kronos-nexus.com/blog/posts/nagara-panchami-the-forest-we-never-cut","datePublished":"2026-08-20"},{"@type":"BlogPosting","headline":"Aati: The Month With No Gods","url":"https://portfolio.kronos-nexus.com/blog/posts/aati-the-month-with-no-gods","datePublished":"2026-08-20"},{"@type":"BlogPosting","headline":"My House Was Whispering to Strangers","url":"https://portfolio.kronos-nexus.com/blog/posts/my-house-was-whispering-to-strangers","datePublished":"2026-08-20"},{"@type":"BlogPosting","headline":"Tulunad Heritage: The Land of Daivas","url":"https://portfolio.kronos-nexus.com/blog/posts/tulunad-heritage-land-of-daivas","datePublished":"2026-08-19"},{"@type":"BlogPosting","headline":"Why I'm writing this","url":"https://portfolio.kronos-nexus.com/blog/posts/why-i-write","datePublished":"2026-08-19"}]}</script>
 </head>
 
 <body>
@@ -41,7 +43,7 @@
             <p>Essays and field notes — the culture and heritage I come from, the systems I build, and whatever
                 else is worth understanding properly. Researched, sourced, and written in the open.</p>
 
-            <a href="book.html" class="book-cta"><span class="ico">📖</span> Read as a book <span class="arw">›</span></a>
+            <a href="/blog/book" class="book-cta"><span class="ico">📖</span> Read as a book <span class="arw">›</span></a>
 
             <div class="author">
                 <span class="avatar-ring">
@@ -58,6 +60,11 @@
                     </div>
                 </div>
             </div>
+        
+            <div class="blog-scene" data-scene="book" data-pages='[["moon","/blog/posts/cold-supermoon-2026","The Closest Moon in Eight Years"],["buguri","/blog/posts/buguri-a-top-from-a-poison-seed","The Poison Seed That Spins"],["lamps","/blog/posts/deepavali-in-tulu-nadu","Deepavali in Tulu Nadu: The King We Invite Home"],["drum","/blog/posts/pili-vesha-the-tiger-dance","Pili Vesha: The Tiger in the Streets"],["house","/blog/posts/my-house-was-whispering-to-strangers","My House Was Whispering to Strangers"],["grove","/blog/posts/nagara-panchami-the-forest-we-never-cut","Nagara Panchami: The Forest We Never Cut"],["tiles","/blog/posts/my-ancestors-alphabet-became-code","My Ancestors&#39; Alphabet Just Became Code"],["pen","/blog/posts/why-i-write","Why I&#39;m writing this"]]'>
+                <svg viewBox="0 0 640 560" role="img" aria-label="A pop-up book. Each page raises a small scene from one of the essays."></svg>
+                <div class="scene-bar"><a class="cap" href="/blog/posts/cold-supermoon-2026">The Closest Moon in Eight Years</a><button class="turn" type="button">Turn the page</button><button type="button" data-motion>Pause motion</button></div>
+            </div>
         </section>
 
         <!-- CATEGORY FILTER -->
@@ -71,7 +78,8 @@
         <!-- POST LIST: newest first. New post = one <a class="post-card" data-cat="..."> here + a file in posts/ + an entry in feed.xml, sitemap.xml and book.html. -->
         <section class="wrap post-list" id="post-list">
 
-            <a class="post-card" data-cat="heritage writing" href="posts/buguri-a-top-from-a-poison-seed.html">
+            <a class="post-card" data-cat="heritage writing" href="/blog/posts/buguri-a-top-from-a-poison-seed">
+                <img class="thumb" src="/blog/img/w/nux-buguri-rest-800.webp" width="1500" height="1225" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Dec 26, 2026</span>
                     <span>· 6 min read</span>
@@ -88,7 +96,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="writing" href="posts/cold-supermoon-2026.html">
+            <a class="post-card" data-cat="writing" href="/blog/posts/cold-supermoon-2026">
+                <img class="thumb" src="/blog/img/w/cold-supermoon-over-palms-800.webp" width="1600" height="1066" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Dec 26, 2026</span>
                     <span>· 5 min read</span>
@@ -105,7 +114,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/deepavali-in-tulu-nadu.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/deepavali-in-tulu-nadu">
+                <img class="thumb" src="/blog/img/w/diwali-house-800.webp" width="1125" height="1500" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Nov 18, 2026</span>
                     <span>· 12 min read</span>
@@ -122,7 +132,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/dasara-in-tulu-nadu.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/dasara-in-tulu-nadu">
+                <svg class="thumb" data-scene="popup" data-pop="lamps" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Oct 20, 2026</span>
                     <span>· 14 min read</span>
@@ -139,7 +150,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/pili-vesha-the-tiger-dance.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/pili-vesha-the-tiger-dance">
+                <svg class="thumb" data-scene="popup" data-pop="drum" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Oct 20, 2026</span>
                     <span>· 8 min read</span>
@@ -155,7 +167,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="technology" href="posts/a-cloud-of-my-own.html">
+            <a class="post-card" data-cat="technology" href="/blog/posts/a-cloud-of-my-own">
+                <img class="thumb" src="/blog/img/w/homelab-tower-800.webp" width="1210" height="1391" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Aug 21, 2026</span>
                     <span>· 8 min read</span>
@@ -171,7 +184,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage technology" href="posts/my-ancestors-alphabet-became-code.html">
+            <a class="post-card" data-cat="heritage technology" href="/blog/posts/my-ancestors-alphabet-became-code">
+                <svg class="thumb" data-scene="popup" data-pop="tiles" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Aug 20, 2026</span>
                     <span>· 9 min read</span>
@@ -188,7 +202,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/nagara-panchami-the-forest-we-never-cut.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/nagara-panchami-the-forest-we-never-cut">
+                <img class="thumb" src="/blog/img/w/nagara-panchami-shrine-800.webp" width="1050" height="1400" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Aug 20, 2026</span>
                     <span>· 8 min read</span>
@@ -205,7 +220,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/aati-the-month-with-no-gods.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/aati-the-month-with-no-gods">
+                <img class="thumb" src="/blog/img/w/aati-kashaya-800.webp" width="1500" height="1125" alt="" loading="lazy" decoding="async">
                 <div class="post-meta">
                     <span>Aug 20, 2026</span>
                     <span>· 10 min read</span>
@@ -222,7 +238,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="technology" href="posts/my-house-was-whispering-to-strangers.html">
+            <a class="post-card" data-cat="technology" href="/blog/posts/my-house-was-whispering-to-strangers">
+                <svg class="thumb" data-scene="popup" data-pop="house" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Aug 20, 2026</span>
                     <span>· 9 min read</span>
@@ -239,7 +256,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="heritage" href="posts/tulunad-heritage-land-of-daivas.html">
+            <a class="post-card" data-cat="heritage" href="/blog/posts/tulunad-heritage-land-of-daivas">
+                <svg class="thumb" data-scene="popup" data-pop="grove" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Aug 19, 2026</span>
                     <span>· 16 min read</span>
@@ -256,7 +274,8 @@
                 </div>
             </a>
 
-            <a class="post-card" data-cat="writing" href="posts/why-i-write.html">
+            <a class="post-card" data-cat="writing" href="/blog/posts/why-i-write">
+                <svg class="thumb" data-scene="popup" data-pop="pen" viewBox="0 0 520 270" aria-hidden="true"></svg>
                 <div class="post-meta">
                     <span>Aug 19, 2026</span>
                     <span>· 3 min read</span>

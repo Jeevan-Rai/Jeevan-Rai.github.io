@@ -11,7 +11,7 @@
     <meta name="keywords"
         content="homelab, self-hosting, home server, self-hosted, virtualization, Proxmox, home data centre, DIY cloud, network, infrastructure, homelab setup">
     <meta name="author" content="Jeevan P Rai">
-    <link rel="canonical" href="https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own.html">
+    <link rel="canonical" href="https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own">
     <meta property="og:title" content="A Cloud of My Own — Why I Run a Homelab">
     <meta property="og:description"
         content="Most people rent the cloud. I built one in the corner of my room. On ownership, control, and learning how the internet actually works.">
@@ -19,15 +19,15 @@
     <meta property="article:published_time" content="2026-08-21">
     <meta property="article:section" content="Technology">
     <meta property="og:image" content="https://portfolio.kronos-nexus.com/blog/img/homelab-tower.jpg">
-    <meta property="og:url" content="https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own.html">
+    <meta property="og:url" content="https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own">
     <meta name="robots" content="index, follow">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
     <link rel="stylesheet" href="../blog.css">
+    <link rel="preload" href="/assets/fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#141b2b">
+    <meta property="og:site_name" content="Jeevan P Rai">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="module" src="/assets/js/site.js"></script>
 </head>
 
 <body>
@@ -61,8 +61,8 @@
                     sound more official than it is. They call it a <strong>homelab.</strong></p>
 
                 <figure>
-                    <img src="../img/homelab-tower.jpg" width="1210" height="1391"
-                        alt="A glass-panelled computer tower glowing with RGB-lit fans, part of a home server setup, beside a UPS battery backup — the corner of a room running like a small data centre">
+                    <picture><source type="image/webp" srcset="/blog/img/w/homelab-tower-800.webp 800w, /blog/img/w/homelab-tower-1210.webp 1210w" sizes="(max-width: 780px) 92vw, 720px"><img fetchpriority="high" decoding="async" src="../img/homelab-tower.jpg" width="1210" height="1391"
+                        alt="A glass-panelled computer tower glowing with RGB-lit fans, part of a home server setup, beside a UPS battery backup — the corner of a room running like a small data centre"></picture>
                     <figcaption>The corner that hums. Glass, fans, and a battery backup keeping watch.</figcaption>
                 </figure>
 
@@ -104,7 +104,7 @@
                     One of the machines in that corner does nothing but resolve the questions every device in my
                     home asks the internet, so those questions stay home instead of being handed to strangers — I
                     wrote about that one on its own, in
-                    <a href="my-house-was-whispering-to-strangers.html">My House Was Whispering to Strangers</a>. It's
+                    <a href="/blog/posts/my-house-was-whispering-to-strangers">My House Was Whispering to Strangers</a>. It's
                     one room in this larger house.</p>
 
                 <p>The third answer is harder to defend and the most honest: it's <em>mine.</em> There is a specific,
@@ -134,8 +134,8 @@
 
                 <h2>The hum, and what it means</h2>
                 <p>I've written on this blog about a coast that taught itself to <a
-                        href="nagara-panchami-the-forest-we-never-cut.html">keep a forest it would never cut</a>, and
-                    a month that <a href="aati-the-month-with-no-gods.html">built thrift and healing into the
+                        href="/blog/posts/nagara-panchami-the-forest-we-never-cut">keep a forest it would never cut</a>, and
+                    a month that <a href="/blog/posts/aati-the-month-with-no-gods">built thrift and healing into the
                         calendar</a> — about people who understood that the things you truly depend on are the
                     things you keep close and tend yourself. I don't think it's a coincidence that I ended up
                     building a small, humming version of exactly that, in a corner of a room, out of glass and fans
@@ -166,7 +166,7 @@
             </div>
 
             <footer class="article-footer">
-                <span><img class="byline-avatar" src="../img/jeevan.jpg" width="34" height="34"
+                <span><img loading="lazy" decoding="async" class="byline-avatar" src="../img/jeevan.jpg" width="34" height="34"
                         alt="Jeevan P Rai"> Jeevan P Rai</span>
                 <a href="/blog/" class="nav-back">← all writing</a>
             </footer>
@@ -192,7 +192,7 @@
         },
         "keywords": "homelab, self-hosting, home server, self-hosted, virtualization, Proxmox, DIY cloud, infrastructure",
         "articleSection": "Technology",
-        "mainEntityOfPage": "https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own.html"
+        "mainEntityOfPage": "https://portfolio.kronos-nexus.com/blog/posts/a-cloud-of-my-own"
     }
     </script>
 </body>
