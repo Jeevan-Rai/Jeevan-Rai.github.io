@@ -1,0 +1,35 @@
+// The house as one slow lamp, the field where the king is called, and the bike that gets a garland.
+import { scrambler } from './scrambler.js';
+export default k => {
+  const { C } = k; const H = k.group({}); k.plate(9.6, 8.6, '#29313a', { p: H }); k.box(8.6, 0.24, 5.4, '#6b5646', { p: H, z: -0.9 }); k.box(3, 0.13, 0.9, '#7a6352', { p: H, z: 2.2 });
+  k.box(7, 2.4, 3.2, '#c79a68', { p: H, y: 0.24, z: -1.6 }); const warm = [[-2.3, 0.95], [2.3, 0.95]].map(([x, w]) => k.box(w, 0.95, 0.06, C.amber, { p: H, x, y: 1.1, z: 0.02, glow: 0.8, own: 1 })); k.box(0.95, 1.7, 0.06, '#6a4630', { p: H, y: 0.24, z: 0.02 });
+  k.box(8.4, 0.16, 2.2, C.roof, { p: H, y: 2.62, z: 0.55, rx: 0.36 }); k.box(7.8, 0.16, 2.5, '#a95a40', { p: H, y: 3.62, z: -0.72, rx: 0.62 }); k.box(7.8, 0.16, 2.5, '#94503a', { p: H, y: 3.62, z: -2.6, rx: -0.62 }); [-3.6, -1.3, 1.3, 3.6].forEach(x => k.cyl(0.1, 0.12, 2.15, C.cream, { p: H, x, y: 0.24, z: 1.5 }));
+  const row = []; for (let i = 0; i < 12; i++) row.push(k.lamp({ p: H, x: -3.85 + i * 0.7, y: 0.24, z: 1.62, size: 0.7 })); for (let i = 0; i < 5; i++) row.push(k.lamp({ p: H, x: -1.3 + i * 0.65, y: 0.13, z: 2.5, size: 0.7 })); [-3.9, -2.6, 2.6, 3.9].forEach((x, i) => row.push(k.lamp({ p: H, x, y: 0, z: 3.3 + (i % 2) * 0.35, size: 1 })));
+  const strings = Array.from({ length: 34 }, (_, i) => { const x = -4 + i * 0.243; return k.ball(0.05, i % 5 ? C.amber : C.flash, { p: H, x, y: 2.28 - (i % 4) * 0.13, z: 1.62, glow: 1, own: 1 }); }), ridge = Array.from({ length: 26 }, (_, i) => k.ball(0.05, C.amber, { p: H, x: -3.8 + i * 0.304, y: 4.36, z: -1.66, glow: 1, own: 1 })); const palms = [[-4.1, -3.6, 4.6], [4.2, -3.5, 5]].map(([x, z, h], i) => k.palm(h, { p: H, x, z, i }));
+  // the harvested field
+  const F = k.group({}); k.plate(10, 8.6, '#4b4334', { p: F }); k.many(new k.T.ConeGeometry(0.06, 0.3, 4).translate(0, 0.15, 0), 230, '#a58b52', i => { const a = (i % 23 - 11) * 0.42, b = (Math.floor(i / 23) - 4.5) * 0.82; return [a + Math.sin(i * 3) * 0.09, 0, b, 0.8 + (i % 5) * 0.1, i % 4 ? '#a58b52' : '#8d7a4a']; }, { p: F });
+  const S = k.group({ p: F, z: -1.2 }); [[0, 0], [-0.5, 0.18], [0.5, 0.18]].forEach(([x, z], i) => k.cyl(0.08, 0.1, i ? 2.5 : 3.5, C.wood, { p: S, x, z })); [1.1, 1.9, 2.5].forEach((y, i) => k.cyl(0.06, 0.06, 1.9 - i * 0.35, C.wood, { p: S, y, rz: Math.PI / 2, x: (1.9 - i * 0.35) / 2, z: 0.1 })); k.garland([[-0.95, 1.2, 0.2], [0, 0.7, 0.35], [0.95, 1.2, 0.2]], 20, 0.09, { p: S }); k.garland([[-0.75, 2, 0.2], [0, 1.55, 0.3], [0.75, 2, 0.2]], 18, 0.08, { p: S }); const sl = [-0.62, 0.62].map(x => k.lamp({ p: S, x, y: 2.62, z: 0.1, on: true, size: 1.05 })); k.ball(0.15, C.flash, { p: S, y: 3.6 });
+  [[-0.7, 0.9], [0.7, 0.95]].forEach(([x, z], i) => { k.box(1.05, 0.04, 0.6, C.leaf, { p: S, x, z, r: 0.02 }); i ? k.ball(0.22, C.leaf2, { p: S, x, y: 0.22, z }) : [0, 1, 2, 3].map(j => k.ball(0.1, C.cream, { p: S, x: x - 0.25 + j * 0.16, y: 0.1, z })); });
+  const men = [[-3, 1.9, 0.5], [-1.5, 2.5, 0.2], [1.4, 2.5, -0.2], [2.9, 1.8, -0.5]].map(([x, z, r], i) => { const j = k.person({ p: F, x, z, ry: Math.PI + r, top: [C.white, C.red, C.cream, C.blue][i] }); const l = k.group({ p: j.armR, y: -0.62 }); k.cyl(0.09, 0.11, 0.24, C.gold, { p: l, y: -0.2 }); k.glow(C.amber, 1.7, { p: l, y: -0.1, a: 0.6 }); k.ball(0.07, C.cream, { p: l, y: -0.08, glow: 1 }); return j; });
+  const far = Array.from({ length: 26 }, (_, i) => { const a = i * 2.4, r = 1.8 + (i % 13) * 0.26; return { l: k.lamp({ p: F, x: Math.cos(a) * r * 1.1, z: Math.sin(a) * r * 0.95, size: 0.66 }), r }; }), waves = [0, 1, 2].map(() => k.ring(1, 0.02, C.amber, { p: F, rx: Math.PI / 2, y: 0.4, glow: 0.8, own: 1, flat: 1 })); const koo = k.label('Koo!', { p: F, hot: true, h: 0.85, y: 4.6 });
+  // the bike
+  const B = k.group({}); k.disc(4.7, '#29313a', { p: B }); const bike = scrambler(k, { p: B, s: 1.62 }), around = [-1, 0, 1, 2, 3].map(i => k.lamp({ p: B, x: Math.cos(i * 0.62 + 0.5) * 3.9, z: Math.sin(i * 0.62 + 0.5) * 3.9, on: true, size: 0.9 })), dress = k.spring(0, 1.7);
+  const s = [k.spring(1, 5), k.spring(0, 5), k.spring(0, 5)]; let lit = 0, target = 0, call = 9, calls = 0, sun; const LINES = ['Come when a stone bull bellows.', 'Come when a flower blooms on a white rock.', 'Come when an old woman turns into a bride.', 'Come on a boat with a hole in it.'];
+  return {
+    steps: [
+      { say: () => (target ? 'The roofline, the veranda, the steps: all of it one slow lamp.' : 'Thudar Parba, just before the lamps.'), act: () => (target ? 'Let it go dark' : 'Light the lamps'), view: { y: 1.7, zoom: 1.06, yaw: 0.45, pitch: 0.36 } },
+      { say: () => (calls ? `“${LINES[(calls - 1) % 4]}” And everyone answers into the dark.` : 'In the harvested field we call our king home, on conditions that can never be met.'), act: () => (calls ? 'Call again' : 'Call him: “Koo!”'), view: { y: 1.6, zoom: 1.04, yaw: 0.35, pitch: 0.46 } },
+      { say: () => (dress.goal ? 'You garland what works for you, and for a day you call it holy.' : 'The plough gets its flowers. These days, so does my Scrambler.'), act: () => (dress.goal ? 'Take the garland off' : 'Garland the bike'), view: { y: 1.8, zoom: 1.16, yaw: 0.6, pitch: 0.3 } },
+    ],
+    light: (scene, a) => { sun = a; },
+    set(n) { s.forEach((q, i) => q.to(i === n ? 1 : 0)); if (n === 0) target = 1; },
+    act(n) { if (n === 0) target = target ? 0 : 1; if (n === 1) { call = 0; calls++; } if (n === 2) dress.to(dress.goal ? 0 : 1); },
+    tick(t, dt) {
+      [H, F, B].forEach((g, i) => { g.visible = s[i].x > 0.02; g.scale.setScalar(Math.max(0.001, s[i].x)); }); lit += Math.sign(target - lit) * Math.min(Math.abs(target - lit), dt ? dt / 2.6 : 1);
+      row.forEach((l, i) => { l.lit.to(lit * (row.length + 1) > i + 0.5 ? 1 : 0); l.flicker(t); }); strings.forEach((b, i) => { b.material.emissiveIntensity = lit > i / 34 ? 0.75 + 0.35 * Math.sin(t * 3 + i * 1.3) : 0.03; }); ridge.forEach((b, i) => { b.material.emissiveIntensity = lit > i / 26 ? 0.75 + 0.35 * Math.sin(t * 2.4 - i * 0.8) : 0.03; }); warm.forEach(w => { w.material.emissiveIntensity = 0.12 + lit * 0.7; }); palms.forEach(p => p.sway(t));
+      if (sun) sun.intensity = s[2].x > 0.5 ? 2 : s[1].x > 0.5 ? 0.95 : 1.5 - lit * 0.5; sl.forEach(l => l.flicker(t)); around.forEach(l => l.flicker(t)); call += dt; if (!dt && calls) call = 6;
+      far.forEach(({ l, r }) => { l.lit.to(calls && call > (r - 1.5) * 0.45 ? 1 : 0); l.flicker(t); }); waves.forEach((w, i) => { const p = (call - i * 0.35) / 1.8; w.visible = p > 0 && p < 1; w.scale.setScalar(Math.max(0.01, p * 5.4)); w.material.opacity = 1 - p; w.material.transparent = true; }); koo.visible = call < 1.9; koo.position.y = 4.3 + Math.min(1, call) * 0.35;
+      men.forEach((j, i) => { const up = call < 1.9 ? Math.sin(Math.min(1, call * 2.4) * 1.57) : 0; j.armR.rotation.x = -1.15; j.armL.rotation.x = -2.5 * up; j.head.rotation.x = -0.35 * up; j.hip.position.y = 0.78 + Math.sin(t * 1.4 + i) * 0.012; }); bike.flowers.show(dress.x * 1.05); bike.g.position.y = Math.sin(t * 1.2) * 0.005;
+    },
+  };
+};

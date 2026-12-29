@@ -2,7 +2,7 @@
 // Used by the pop-up book and as artwork for posts without a photo. Add one here and it works in both.
 import { el, Q, isometric, tick } from './core.js';
 
-const N = ['#2b3a5c', '#3a4c74', '#52689a'], CREAM = '#f1dfc0', LEAF = ['#3f7463', '#5c9a80', '#7fbf9f'];
+const N = ['#2d343e', '#404a57', '#66748a'], CREAM = '#f1dfc0', LEAF = ['#3f7463', '#5c9a80', '#7fbf9f'];
 const wave = (t, s = 1, p = 0) => Math.sin(t * s + p);
 
 export const POPUPS = {
@@ -19,7 +19,7 @@ export const POPUPS = {
     return t => { m.setAttribute('transform', `translate(0 ${wave(t, 0.8) * 7})`); palms.forEach(([f, c, d, i]) => f.setAttribute('transform', `rotate(${wave(t, 1.3, i) * 4} ${c} ${d})`)); };
   },
   buguri(I, g) {
-    const [x, y] = I.pt(0, 0), sh = el(g, 'ellipse', { cx: x, cy: y, rx: 58, ry: 22, fill: '#101623', opacity: 0.35 }), k = el(g, 'g');
+    const [x, y] = I.pt(0, 0), sh = el(g, 'ellipse', { cx: x, cy: y, rx: 58, ry: 22, fill: '#12161a', opacity: 0.35 }), k = el(g, 'g');
     el(k, 'path', { d: `M${x} ${y - 4}V${y - 178}`, stroke: '#9b7a55', 'stroke-width': 9, 'stroke-linecap': 'round' });
     el(k, 'path', { d: `M${x - 86} ${y - 78}C${x - 80} ${y - 30} ${x + 80} ${y - 30} ${x + 86} ${y - 78}Z`, fill: '#a89272' });
     el(k, 'ellipse', { cx: x, cy: y - 78, rx: 86, ry: 34, fill: '#d9c7a4', stroke: '#f3e6cb', 'stroke-width': 2 }); el(k, 'ellipse', { cx: x, cy: y - 78, rx: 54, ry: 21, fill: 'none', stroke: '#a89272', 'stroke-width': 3 });
@@ -51,14 +51,14 @@ export const POPUPS = {
   tiles(I, g) {
     const b = []; for (let i = 0; i < 16; i++) { const x = (i % 4) * 1.45 - 2.9, y = Math.floor(i / 4) * 1.45 - 2.9, k = el(g, 'g'); const top = I.slab(k, x, y, 1.25, 1.25, 0.9, N[1], N[0], N[2], 0.35); b.push([k, top, i]); }
     const [x, y] = I.pt(0, 0, 5), tag = el(g, 'g'), bits = [0x11380, 0x11381, 0x11383, 0x11392, 0x113A7];
-    el(tag, 'rect', { x: x - 78, y: y - 27, width: 156, height: 54, rx: 27, fill: CREAM }); const tx = el(tag, 'text', { x, y: y + 9, 'text-anchor': 'middle', style: "font:500 25px 'Red Hat Mono',ui-monospace,monospace;fill:#1d2436" }, 'U+11380');
+    el(tag, 'rect', { x: x - 78, y: y - 27, width: 156, height: 54, rx: 27, fill: CREAM }); const tx = el(tag, 'text', { x, y: y + 9, 'text-anchor': 'middle', style: "font:500 25px 'Red Hat Mono',ui-monospace,monospace;fill:#22180a" }, 'U+11380');
     let was = -1;
     return t => { const n = Math.floor(t / 1.8) % bits.length, v = bits[n]; if (n !== was) { was = n; tx.textContent = `U+${v.toString(16).toUpperCase()}`; } b.forEach(([k, top, i]) => { const on = (v >> (15 - i)) & 1; k.cur = (k.cur ?? 0) + ((on ? 26 : 0) - (k.cur ?? 0)) * 0.12; k.setAttribute('transform', `translate(0 ${-k.cur + wave(t, 2, i * 0.5) * 1.5})`); top.setAttribute('fill', on ? Q : N[1]); }); tag.setAttribute('transform', `translate(0 ${wave(t, 1.2) * 5})`); };
   },
   house(I, g) {
     const out = [0, 1, 2, 3, 4, 5].map(() => el(g, 'circle', { r: 6, fill: Q }));
-    I.slab(g, -2, -2, 4, 4, 2.6, N[2], N[1], '#7088ba', 0.25);
-    I.wall(g, -1.4, 2, 1, 1, '#ffd79a', CREAM, 1); I.wall(g, 0.3, 2, 1, 1.75, '#1c2539', CREAM, 0);
+    I.slab(g, -2, -2, 4, 4, 2.6, N[2], N[1], '#8d9bad', 0.25);
+    I.wall(g, -1.4, 2, 1, 1, '#ffd79a', CREAM, 1); I.wall(g, 0.3, 2, 1, 1.75, '#242a32', CREAM, 0);
     const A = I.pt(0, 0, 5), f = (p, q, fill) => el(g, 'polygon', { points: I.str([A, I.pt(...p), I.pt(...q)]), fill, stroke: fill, 'stroke-width': 10, 'stroke-linejoin': 'round' });
     f([2.4, -2.4, 2.6], [2.4, 2.4, 2.6], '#b5654a'); f([-2.4, 2.4, 2.6], [2.4, 2.4, 2.6], '#cf7d5d');
     const [wx, wy] = I.pt(0, 0, 5.3), wf = [0, 1, 2].map(() => el(g, 'path', { fill: 'none', stroke: CREAM, 'stroke-width': 5, 'stroke-linecap': 'round' }));
@@ -75,8 +75,8 @@ export const POPUPS = {
   },
   pen(I, g) {
     I.slab(g, -2.8, -3, 5.6, 6, 0.3, '#f7ecd6', '#c9b48e', CREAM, 0.5);
-    const L = [-2, -1, 0, 1, 2].map((y, i) => { const w = [4.2, 4.2, 3.4, 4.2, 2.4][i]; I.line(g, [[-2.1, y, 0.3], [-2.1 + w, y, 0.3]], '#dfcda8', 5); return [I.line(g, [[-2.1, y, 0.3], [-2, y, 0.3]], '#4a5f91', 5), y, w]; }), p = el(g, 'g');
-    el(p, 'path', { d: 'M9 -20L62 -136', stroke: '#3a4c74', 'stroke-width': 17, 'stroke-linecap': 'round' }); el(p, 'path', { d: 'M14 -31L22 -48', stroke: Q, 'stroke-width': 17 }); el(p, 'path', { d: 'M0 0L4 -20L16 -15Z', fill: '#2a2230', stroke: '#2a2230', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+    const L = [-2, -1, 0, 1, 2].map((y, i) => { const w = [4.2, 4.2, 3.4, 4.2, 2.4][i]; I.line(g, [[-2.1, y, 0.3], [-2.1 + w, y, 0.3]], '#dfcda8', 5); return [I.line(g, [[-2.1, y, 0.3], [-2, y, 0.3]], '#59636f', 5), y, w]; }), p = el(g, 'g');
+    el(p, 'path', { d: 'M9 -20L62 -136', stroke: '#404a57', 'stroke-width': 17, 'stroke-linecap': 'round' }); el(p, 'path', { d: 'M14 -31L22 -48', stroke: Q, 'stroke-width': 17 }); el(p, 'path', { d: 'M0 0L4 -20L16 -15Z', fill: '#2a2230', stroke: '#2a2230', 'stroke-width': 3, 'stroke-linejoin': 'round' });
     return t => { const q = (t * 0.55) % 6; L.forEach(([l, y, w], i) => { const k = Math.max(0.02, Math.min(1, q - i)); l.setAttribute('points', I.str([I.pt(-2.1, y, 0.3), I.pt(-2.1 + w * k, y, 0.3)])); }); const i = Math.min(4, Math.floor(q)), k = Math.min(1, q - i), [x, y] = I.pt(-2.1 + L[i][2] * k, L[i][1], 0.3); p.setAttribute('transform', `translate(${x} ${y + (q < 5 ? wave(t, 22) * 2 : -16)})`); };
   },
 };
@@ -84,7 +84,7 @@ export const POPUPS = {
 // One scene on its own, for cards: <svg data-scene="popup" data-pop="lamps" viewBox="0 0 520 270">
 export default function popup(svg) {
   const I = isometric(260, 196, 19), g = el(svg, 'g');
-  for (let i = -14; i <= 14; i += 2) { I.line(g, [[i, -14], [i, 14]], '#263250', 1); I.line(g, [[-14, i], [14, i]], '#263250', 1); }
+  for (let i = -14; i <= 14; i += 2) { I.line(g, [[i, -14], [i, 14]], '#29303a', 1); I.line(g, [[-14, i], [14, i]], '#29303a', 1); }
   const move = (POPUPS[svg.dataset.pop] || POPUPS.pen)(isometric(260, 196, 29), el(svg, 'g', { transform: 'translate(260 194) scale(.84) translate(-260 -196)' }));
   let t = 1; move(t); tick(svg, dt => { t += dt; move(t); });
 }

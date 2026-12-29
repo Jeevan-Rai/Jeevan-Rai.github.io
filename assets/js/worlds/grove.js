@@ -1,0 +1,31 @@
+// The serpent's grove: everything around it changes, and it doesn't.
+export default k => {
+  const { C } = k, N = 13, cells = []; k.plate(9.8, 9.8, '#3b5a47'); const rnd = i => { const x = Math.sin(i * 91.7) * 4375.5; return x - Math.floor(x); };
+  // grove at the centre
+  const heart = k.group({}); k.ring(1.95, 0.17, '#5a6660', { p: heart, rx: Math.PI / 2, y: 0.1 }); const trees = Array.from({ length: 11 }, (_, i) => { const a = i / 11 * Math.PI * 2 + 0.2, r = 1.3 + rnd(i) * 0.4; return Math.abs(Math.atan2(Math.sin(a - 0.95), Math.cos(a - 0.95))) < 1.2 ? null : k.tree(2.3 + rnd(i + 5) * 1.3, { p: heart, x: Math.cos(a) * r, z: Math.sin(a) * r, i }); }).filter(Boolean);
+  // the land around it
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i - 6) * 0.74, z = (j - 6) * 0.74, d = Math.hypot(x, z); if (d < 2.35) continue; const q = i * N + j, kind = (i + 1) % 4 === 0 ? 'road' : rnd(q) > 0.52 ? 'house' : 'areca'; const front = Math.abs(Math.atan2(Math.sin(Math.atan2(z, x) - 0.95), Math.cos(Math.atan2(z, x) - 0.95))) < 0.62; cells.push({ x, z, front, kind, when: 0.12 + rnd(q + 3) * 0.75, h: 1 + rnd(q + 9) * 0.9, q }); }
+  const wild = k.many(new k.T.SphereGeometry(0.36, 10, 8).translate(0, 0.42, 0), cells.length, '#ffffff', () => [0, 0, 0, 1]), houses = cells.filter(c => c.kind === 'house'), are = cells.filter(c => c.kind === 'areca'), hb = k.many(new k.T.BoxGeometry(0.52, 0.42, 0.46).translate(0, 0.21, 0), houses.length, '#ffffff', () => [0, 0, 0, 1]), hr = k.many(new k.T.ConeGeometry(0.46, 0.3, 4).rotateY(Math.PI / 4).translate(0, 0.56, 0), houses.length, '#ffffff', () => [0, 0, 0, 1]), at = k.many(new k.T.CylinderGeometry(0.03, 0.04, 1.1, 6).translate(0, 0.55, 0), are.length, C.wood, () => [0, 0, 0, 1]), al = k.many(new k.T.ConeGeometry(0.27, 0.24, 6).translate(0, 1.14, 0), are.length, '#ffffff', () => [0, 0, 0, 1]);
+  const roads = [-2.22, 0.74, 3.7].map(x => k.box(0.5, 0.03, 9.6, '#59636f', { x, r: 0.01, flat: 1, y: 0.005 })); roads[0].visible = false;
+  // the stone
+  const stone = k.group({ x: 0, z: 0 }), shape = [[-0.62, 0], [-0.66, 1.1], [-0.5, 1.6], [0, 1.95], [0.5, 1.6], [0.66, 1.1], [0.62, 0]]; k.box(1.8, 0.3, 1.2, '#6a7570', { p: stone }); k.flatShape(shape, 0.24, '#7c8886', { p: stone, y: 0.28, z: -0.14 }); const coil = Array.from({ length: 60 }, (_, i) => { const u = i / 59, a = u * Math.PI * 5; return [Math.sin(a) * 0.3 * (1 - u * 0.45), 0.24 + u * 1.15, 0.17]; }); k.tube(coil, 0.06, '#a7b3ae', { p: stone, y: 0.28, n: 110 }); [-0.24, -0.12, 0, 0.12, 0.24].forEach((x, i) => { const b = k.ball(0.115, '#a7b3ae', { p: stone, x: x * 1.1, y: 1.72 - Math.abs(x) * 0.5, z: 0.18 }); b.scale.set(0.8, 1.35, 0.7); }); k.ball(0.055, C.red, { p: stone, y: 1.72, z: 0.29 });
+  const g1 = k.garland([[-0.62, 1.5, 0.2], [-0.3, 0.75, 0.42], [0, 0.55, 0.46], [0.3, 0.75, 0.42], [0.62, 1.5, 0.2]], 30, 0.08, { p: stone }), g2 = k.garland([[-0.68, 1.12, 0.22], [0, 1.0, 0.5], [0.68, 1.12, 0.22]], 18, 0.06, { p: stone }), leaf = [[-0.75, 1.15], [0.75, 1.15]].map(([x, z]) => k.box(0.95, 0.04, 0.55, C.leaf2, { p: stone, x, z, r: 0.02 })), fruit = [k.ball(0.17, C.leaf, { p: stone, x: 0.75, y: 0.18, z: 1.15 }), ...[0, 1, 2].map(i => k.ball(0.09, C.cream, { p: stone, x: -0.95 + i * 0.2, y: 0.1, z: 1.15 }))], lamps = [-0.35, 0.35].map(x => k.lamp({ p: stone, x, y: 0.02, z: 1.5, size: 0.62 }));
+  const rain = k.rain(170, 9.6, 8), years = k.spring(0, 0.62), dress = k.spring(0, 1.8), big = k.spring(1, 4), keep = k.spring(1, 3); let step = 0;
+  return {
+    steps: [
+      { say: 'A carved serpent under the trees. No roof but the canopy, no walls but moss and stone.', act: () => (rain.amount.goal ? 'Stop the rain' : 'Let it rain'), view: { y: 0.95, zoom: 2, yaw: 0.6, pitch: 0.34 } },
+      { say: () => (years.goal ? 'Areca, houses, roads. Every tree around it was free to go. This one patch was a promise.' : 'A Nagabana: a scrap of forest nobody may cut. Watch the land around it.'), act: () => (years.goal ? 'Turn the years back' : 'Let the years pass'), view: { y: 0.3, zoom: 0.98, yaw: 0.66, pitch: 0.6 } },
+      { say: () => (dress.goal ? 'Marigold and jasmine, tender coconut, puffed rice and lamps on banana leaf.' : 'On Nagara Panchami the family comes back. The stone is bathed, then dressed.'), act: () => (dress.goal ? 'Begin again' : 'Dress the stone'), view: { y: 1, zoom: 2.35, yaw: 0.5, pitch: 0.36 } },
+      { say: 'No enforcement, no monitoring. Just a promise not to cut, and the forest is still there.', act: () => (years.goal ? 'Turn the years back' : 'Let the years pass'), view: { y: 0.3, zoom: 1.02, yaw: 0.8, pitch: 0.75 } },
+    ],
+    set(n) { step = n; rain.amount.to(n === 0 || n === 2 ? 1 : 0.25); years.to(n === 3 ? 1 : 0); if (n === 1) setTimeout(() => { if (step === 1) { years.to(1); k.wake?.(); } }, 1300); if (n !== 2) dress.to(0); },
+    act(n) { if (n === 0) rain.amount.to(rain.amount.goal ? 0 : 1); if (n === 1 || n === 3) years.to(years.goal ? 0 : 1); if (n === 2) dress.to(dress.goal ? 0 : 1); },
+    tick(t, dt) {
+      rain.fall(dt); trees.forEach(q => q.sway(t)); const y = years.x, g = (c, a) => Math.max(0.001, Math.min(1, (a - c.when) * 9));
+      wild.fill(i => { const c = cells[i]; return [c.x, 0, c.z, Math.max(0.001, 1 - g(c, y)) * (0.9 + rnd(c.q) * 0.4) * (c.front ? 0.42 : 1), [C.leaf, C.leaf2, C.leaf3][c.q % 3], c.h + Math.sin(t + c.q) * 0.02]; });
+      const later = c => g(c, y - 0.07), pop = v => (v < 1 && v > 0.01 ? v * (1.7 - 0.7 * v) : v); hb.fill(i => { const c = houses[i]; return [c.x, 0, c.z, pop(later(c)), [C.cream, '#d9c3a0', C.pale][c.q % 3], 1]; }); hr.fill(i => { const c = houses[i]; return [c.x, 0, c.z, pop(later(c)), [C.roof, '#a95a40'][c.q % 2]]; }); at.fill(i => { const c = are[i]; return [c.x, 0, c.z, pop(later(c))]; }); al.fill(i => { const c = are[i]; return [c.x, 0, c.z, pop(later(c)), [C.leaf2, C.leaf][c.q % 2]]; });
+      roads.forEach((r, i) => { r.scale.z = i ? Math.max(0.001, Math.min(1, (y - 0.1) * 2)) : 1; r.visible = i === 1 ? false : i > 0 && y > 0.1; });
+      g1.show(dress.x * 1.2); g2.show(dress.x * 1.5 - 0.5); leaf.concat(fruit).forEach((m, i) => { const v = Math.max(0.001, Math.min(1, dress.x * 3 - 1.2 - i * 0.12)); m.scale.setScalar(v); }); lamps.forEach(l => { l.lit.to(dress.x > 0.85 ? 1 : 0); l.flicker(t); });
+    },
+  };
+};

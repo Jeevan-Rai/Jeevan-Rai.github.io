@@ -9,7 +9,7 @@
     <meta name="description" content="Read Jeevan P Rai's writing as a book — a field notebook of Tulu Nadu heritage, systems, and ideas.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://portfolio.kronos-nexus.com/blog/">
-    <meta name="theme-color" content="#141b2b">
+    <meta name="theme-color" content="#1c2127">
     <style>
 @font-face{font-family:'Red Hat Display';src:url(/assets/fonts/red-hat-display.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Red Hat Display';src:url(/assets/fonts/red-hat-display-ext.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -21,15 +21,16 @@
 @font-face{font-family:'Literata';src:url(/assets/fonts/literata-italic-ext.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'RH Fallback';src:local('Arial');size-adjust:99%;ascent-override:98%;descent-override:26%}
 
+/* theme:start */
+:root{--bg:#1c2127;--deep:#171b20;--panel:#242a32;--up:#2d343e;--edge:#3a434f;--steel:#8d9bad;--text:#eaeef3;--soft:#adb7c4;--req:#ffb65c;--flash:#f0643c;--on:#22180a}
+/* theme:end */
         :root {
-            --ink: #141b2b;
-            --ink-2: #101623;
-            --panel: #1c2539;
+            --ink: var(--bg);
+            --ink-2: var(--deep);
             --line: rgba(255, 255, 255, 0.09);
-            --text: #f0ece4;
-            --muted: #b4bfd2;
-            --accent: #f1dfc0;
-            --accent-2: #f1dfc0;
+            --muted: #b2bcc9;
+            --accent: var(--req);
+            --accent-2: #ffcf92;
             --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
             --font-display: 'Red Hat Display', 'RH Fallback', system-ui, sans-serif;
             --font-mono: 'Red Hat Text', 'RH Fallback', system-ui, sans-serif;
@@ -40,7 +41,7 @@
             --paper-edge: #d8ceb6;
             --paper-ink: #2b2721;
             --paper-muted: #6f6656;
-            --paper-accent: #6b4f9e;
+            --paper-accent: #8a4f14;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -48,8 +49,8 @@
         body {
             font-family: var(--font-display);
             background:
-                radial-gradient(70rem 50rem at 50% -10%, rgba(124, 138, 255, 0.10), transparent 60%),
-                radial-gradient(60rem 50rem at 50% 120%, rgba(124, 138, 255, 0.06), transparent 60%),
+                radial-gradient(70rem 50rem at 50% -10%, rgba(255, 182, 92, 0.07), transparent 60%),
+                radial-gradient(60rem 50rem at 50% 120%, rgba(255, 182, 92, 0.04), transparent 60%),
                 var(--ink);
             color: var(--text);
             -webkit-font-smoothing: antialiased;
@@ -201,8 +202,8 @@
             transition: transform 1.15s cubic-bezier(0.65, 0.02, 0.3, 1);
             backface-visibility: hidden;
             background:
-                radial-gradient(120% 80% at 30% 20%, #24263a, transparent 60%),
-                linear-gradient(135deg, #191b28, #101119 60%, #0c0d14);
+                radial-gradient(120% 80% at 30% 20%, #343d49, transparent 60%),
+                linear-gradient(135deg, #262c35, #1a1f25 60%, #14181c);
             border: 1px solid rgba(255,255,255,0.08);
             box-shadow: 0 30px 70px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.03);
             display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -210,11 +211,11 @@
         }
         .book.open .cover { transform: rotateY(-178deg); pointer-events: none; }
         .cover .spine { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: linear-gradient(90deg, rgba(0,0,0,0.5), transparent); }
-        .cover .c-eyebrow { font-family: var(--font-mono); font-size: 0.7rem;  color: var(--accent); margin-bottom: 20px; }
+        .cover .c-eyebrow { font-family: var(--font-mono); font-size: 13px;  color: var(--accent); margin-bottom: 20px; }
         .cover h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 1.02; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff, var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .cover .c-by { margin-top: 18px; font-family: var(--serif); font-style: italic; color: var(--muted); }
         .cover .c-foil { width: 54px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); margin: 22px auto; border-radius: 2px; }
-        .cover .open-hint { position: absolute; bottom: 26px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); animation: pulse 2.4s var(--ease) infinite; }
+        .cover .open-hint { position: absolute; bottom: 26px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); animation: pulse 2.4s var(--ease) infinite; }
         @keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
 
         /* turning leaf (soft page) */
@@ -251,7 +252,7 @@
         }
         .nav-btn:hover:not(:disabled) { border-color: rgba(255,255,255,0.2); transform: translateY(-1px); }
         .nav-btn:disabled { opacity: 0.3; cursor: default; }
-        .counter { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); min-width: 70px; text-align: center; }
+        .counter { font-family: var(--font-mono); font-size: 13px; color: var(--muted); min-width: 70px; text-align: center; }
 
         /* mobile: single page */
         @media (max-width: 720px) {
@@ -269,6 +270,7 @@
             .book, .cover, .leaf { transition: none !important; }
             .cover .open-hint { animation: none; }
         }
+            .c-eyebrow, .open-hint, .counter, .nav-btn { font-size: 13px; }
     </style>
 </head>
 

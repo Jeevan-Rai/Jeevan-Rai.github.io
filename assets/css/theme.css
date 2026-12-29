@@ -1,0 +1,3 @@
+/* The one colour theme: graphite, fork gold and a flash of orange. Change it here, then run node tools/build.mjs,
+   which copies this block into site.css, blog.css, metal.css and the book so no page needs an extra download. */
+:root{--bg:#1c2127;--deep:#171b20;--panel:#242a32;--up:#2d343e;--edge:#3a434f;--steel:#8d9bad;--text:#eaeef3;--soft:#adb7c4;--req:#ffb65c;--flash:#f0643c;--on:#22180a}

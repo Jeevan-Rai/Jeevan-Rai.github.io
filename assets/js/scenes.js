@@ -5,7 +5,7 @@ const SCENES = {
   stack: n => import('./stack.js').then(m => m.hero(n, document.querySelector('.bg'))),
   layers: n => import('./stack.js').then(m => m.story(n, [...document.querySelectorAll('.step')])),
   skills: n => innerWidth > 820 && one('./skills.js')(n),
-  kronos: one('./kronos.js'), popup: one('./popups.js'), book: one('./book.js'), chip: one('./chip.js'), moon: one('./moon.js'),
+  kronos: one('./kronos.js'), popup: one('./popups.js'), book: one('./book.js'), chip: one('./chip.js'), moon: one('./moon.js'), world: one('./stage.js'), clip: one('./clip.js'),
 };
 const near = (node, fn) => {
   const io = new IntersectionObserver(l => { if (l.some(x => x.isIntersecting)) { io.disconnect(); fn(node); } }, { rootMargin: '700px 0px' });

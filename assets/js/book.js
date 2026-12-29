@@ -8,7 +8,7 @@ export default function book(root) {
   svg.setAttribute('viewBox', '0 0 640 560');
   const I = isometric(320, 372, 29), W = 5.7, D = 4.1;
   const stars = Array.from({ length: 26 }, (_, i) => el(svg, 'circle', { cx: (i * 97) % 630 + 5, cy: (i * 61) % 250 + 8, r: 1 + (i % 3) * 0.7, fill: '#f1dfc0' }));
-  el(svg, 'ellipse', { cx: 320, cy: 404, rx: 290, ry: 150, fill: '#0e1422', opacity: 0.55 });
+  el(svg, 'ellipse', { cx: 320, cy: 404, rx: 290, ry: 150, fill: '#12161a', opacity: 0.55 });
   I.slab(svg, -W - 0.35, -D - 0.35, 2 * W + 0.7, 2 * D + 0.7, 0.35, '#7a3f3a', '#54292a', '#9a5650', 0.5, -0.95);
   I.slab(svg, -W, -D, W, 2 * D, 0.6, '#f4e7cd', '#c9b48e', '#fff6e2', 0.25, -0.6); I.slab(svg, 0, -D, W, 2 * D, 0.6, '#efe0c2', '#bda77f', '#fff6e2', 0.25, -0.6);
   [-1, 1].forEach(s => { for (let i = 0; i < 9; i++) I.line(svg, [[s * 0.8, -3.3 + i * 0.8], [s * (i % 4 === 3 ? 3.6 : 5), -3.3 + i * 0.8]], '#d5c19a', 4); });

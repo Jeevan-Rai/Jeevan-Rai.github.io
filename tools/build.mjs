@@ -20,6 +20,28 @@ for (const f of fs.readdirSync('blog/img').filter(f => /\.jpe?g$/i.test(f))) {
 }
 const set = n => dims[n].sizes.map(s => `/blog/img/w/${n}-${s}.webp ${s}w`).join(', ');
 
+// ---- one theme: assets/css/theme.css goes into every stylesheet ----
+const theme = read('assets/css/theme.css').match(/:root\{[^}]*\}/)[0];
+for (const f of ['assets/css/site.css', 'blog/blog.css', 'metal/metal.css', 'blog/book.html']) save(f, read(f).replace(/\/\* theme:start \*\/[\s\S]*?\/\* theme:end \*\//, () => `/* theme:start */\n${theme}\n/* theme:end */`));
+const BG = theme.match(/--bg:(#\w+)/)[1];
+
+// ---- 3D worlds: page -> [world, headings that start a new chapter (0 is the first h2 of the text), flat scene for browsers without WebGL] ----
+const WORLDS = {
+  'buguri-a-top-from-a-poison-seed': ['buguri', [0, 2], 'buguri'], 'cold-supermoon-2026': ['supermoon', [0, 1], 'moon'], 'a-cloud-of-my-own': ['homelab', [0, 2, 3], 'house'], 'my-house-was-whispering-to-strangers': ['whisper', [0, 1, 3], 'house'],
+  'my-ancestors-alphabet-became-code': ['script', [0, 1, 3], 'tiles'], 'aati-the-month-with-no-gods': ['aati', [2, 3, 4], 'grove'], 'dasara-in-tulu-nadu': ['dasara', [1, 2, 3, 4], 'lamps'], 'deepavali-in-tulu-nadu': ['deepavali', [3, 4], 'lamps'],
+  'nagara-panchami-the-forest-we-never-cut': ['grove', [0, 1, 3], 'grove'], 'pili-vesha-the-tiger-dance': ['tiger', [0, 1, 2], 'drum'], 'tulunad-heritage-land-of-daivas': ['coast', [0, 3, 4, 5, 6], 'grove'], 'why-i-write': ['notebook', [0, 1, 2, 3], 'pen'],
+  'day-01-bits-bytes-endianness': ['bits', ['a1', 'a2', 'a3', 'a4'], 'tiles'],
+};
+const world = (t, slug) => {
+  t = t.replace(/[ \t]*<div class="world(?:-slot)?"[^>]*><\/div>\n/g, '');
+  if (!WORLDS[slug]) return t;
+  const [name, at, pop] = WORLDS[slug], box = `<div class="world" data-scene="world" data-world="${name}" data-pop="${pop}"></div>\n`; let n = -1, step = 0;
+  t = t.includes('<div class="prose">') ? t.replace(/([ \t]*)<div class="prose">/, (m, s) => `${s}${box}${m}`) : t.replace(/([ \t]*)<article>/, (m, s) => `${s}${box}${m}`);
+  t = typeof at[0] === 'number' ? t.replace(/([ \t]*)<h2[ >]/g, (m, s) => { n++; return at.includes(n) ? `${s}<div class="world-slot" data-step="${++step}"></div>\n${m}` : m; }) : t.replace(/([ \t]*)<div class="alt-head[^>]*id="(\w+)"/g, (m, s, id) => (at.includes(id) ? `${s}<div class="world-slot" data-step="${++step}"></div>\n${m}` : m));
+  if (step !== at.length) throw new Error(`${slug}: found ${step} of ${at.length} chapters for its 3D world`);
+  return inHead(t, '/assets/css/world.css', '<link rel="stylesheet" href="/assets/css/world.css">');
+};
+
 // ---- shared clean-up for posts, the writing index and To the Metal ----
 const posts = fs.readdirSync('blog/posts').filter(f => f.endsWith('.html')).map(f => f.slice(0, -5));
 const clean = t => t
@@ -32,7 +54,7 @@ const inHead = (t, probe, tag) => (t.includes(probe) ? t : t.replace('</head>', 
 const common = (t, fonts) => {
   t = clean(t);
   for (const f of fonts) t = inHead(t, `/assets/fonts/${f}.woff2`, `<link rel="preload" href="/assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`);
-  t = inHead(t, 'name="theme-color"', '<meta name="theme-color" content="#141b2b">');
+  t = inHead(t, 'name="theme-color"', `<meta name="theme-color" content="${BG}">`).replace(/(name="theme-color" content=")[^"]*/, `$1${BG}`);
   t = inHead(t, 'property="og:site_name"', '<meta property="og:site_name" content="Jeevan P Rai">');
   t = inHead(t, 'name="twitter:card"', '<meta name="twitter:card" content="summary_large_image">');
   return inHead(t, '/assets/js/site.js', '<script type="module" src="/assets/js/site.js"></script>');
@@ -52,11 +74,11 @@ for (const p of posts) {
   const card = fs.existsSync(`assets/img/og/post-${p}.jpg`) ? `${SITE}/assets/img/og/post-${p}.jpg` : first[p] ? `${SITE}/blog/img/${first[p]}.jpg` : `${SITE}/assets/img/og/writing.jpg`;
   t = inHead(t, 'property="og:image"', `<meta property="og:image" content="${card}">`);
   dates[p] = attr(t.match(/<meta[^>]*article:published_time[^>]*>/)?.[0] || '', 'content') || (t.match(/"datePublished":\s*"([\d-]+)/) || [])[1];
-  save(f, t);
+  save(f, world(t, p));
 }
-for (const f of fs.readdirSync('metal/days').filter(x => x.endsWith('.html')).map(x => `metal/days/${x}`).concat('metal/index.html')) save(f, inHead(common(read(f), ['red-hat-text', 'red-hat-display']), 'property="og:image"', `<meta property="og:image" content="${SITE}/assets/img/og/metal.jpg">`));
+for (const f of fs.readdirSync('metal/days').filter(x => x.endsWith('.html')).map(x => `metal/days/${x}`).concat('metal/index.html')) save(f, world(inHead(common(read(f), ['red-hat-text', 'red-hat-display']), 'property="og:image"', `<meta property="og:image" content="${SITE}/assets/img/og/metal.jpg">`), path.basename(f, '.html')));
 
-save('blog/book.html', read('blog/book.html').replace(/u: "posts\/([\w-]+)\.html"/g, 'u: "/blog/posts/$1"'));
+save('blog/book.html', read('blog/book.html').replace(/(name="theme-color" content=")[^"]*/, `$1${BG}`).replace(/u: "posts\/([\w-]+)\.html"/g, 'u: "/blog/posts/$1"'));
 
 // posts without a photo get a pop-up scene: by name here, otherwise by category
 const POP = { 'dasara-in-tulu-nadu': 'lamps', 'pili-vesha-the-tiger-dance': 'drum', 'my-ancestors-alphabet-became-code': 'tiles', 'my-house-was-whispering-to-strangers': 'house', 'tulunad-heritage-land-of-daivas': 'grove', 'why-i-write': 'pen' }, BYCAT = { technology: 'house', heritage: 'lamps', writing: 'pen' };
@@ -90,7 +112,7 @@ const S = [
   ['Pages', 'Home', '/', 'What I do, what I’ve built and how the lab works.', og('home')], ['Pages', 'Projects', '/projects/', 'Everything I can show, and what I can say about the rest.', og('projects')],
   ['Pages', 'Lab', '/lab/', 'Follow a request through Kronos-Nexus, my homelab.', og('lab'), 'kronos nexus homelab proxmox openwrt wireguard pihole unbound dns docker truenas gitea nginx'], ['Pages', 'Writing', '/blog/', 'Essays on heritage, technology and ideas.', og('writing'), 'blog essays'],
   ['Pages', 'Read as a book', '/blog/book', 'All the essays in a book you can flip through.'], ['Pages', 'To the Metal', '/metal/', 'Fifty days from a bit to the bare machine.', og('metal'), 'python rust arm64 systems programming'],
-  ['Pages', 'Photography', '/photography/', 'The night sky, and small things from home.', og('photography')], ['Pages', 'Contact', '/#contact', 'LinkedIn, GitHub, pub.dev and Instagram.', , 'hire email'],
+  ['Pages', 'Photography', '/photography/', 'The night sky, and small things from home.', og('photography')], ['Pages', 'The Scrambler', '/photography/#scrambler', 'My Triumph Scrambler 400 XC, a gift from Adroitx.', '/assets/img/scrambler/rain.webp', 'motorcycle bike triumph 400xc video'], ['Pages', 'Contact', '/#contact', 'LinkedIn, GitHub, pub.dev and Instagram.', , 'hire email'],
   ['Projects', 'Vastavik', '/projects/vastavik/', 'Media authenticity platform: deepfake detection and ownership on a blockchain.', og('vastavik'), 'adroitx ai ml blockchain'], ['Projects', 'fetch_pages', '/projects/fetch-pages/', 'A Flutter package that renders screens from JSON on a server.', og('fetch-pages'), 'dart flutter open source'],
   ['Projects', 'KVG exam portal', '/projects/kvg-exam-portal/', 'Online scholarship exams for KVG AJPUC, built in Flask.', og('kvg-exam-portal'), 'python'], ['Projects', 'Yantra', '/projects/', 'A notification delivery system. Private, in active development.'], ['Projects', 'VerifyCall', '/projects/', 'A call verification web product. Private, in active development.'],
 ].map(([g, t, u, d, i, k]) => ({ g, t, u, d, i, k }));
