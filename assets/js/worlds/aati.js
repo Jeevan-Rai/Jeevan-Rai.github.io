@@ -18,19 +18,33 @@ export default k => {
   // Chennemane: two rows of seven hollows
   const B = k.group({}); k.box(8.6, 0.7, 3.4, '#7d5a3c', { p: B, r: 0.32 }); const pit = i => (i < 7 ? [-3.42 + i * 1.14, 0.78] : [3.42 - (i - 7) * 1.14, -0.78]), pits = Array.from({ length: 14 }, () => 4);
   Array.from({ length: 14 }, (_, i) => { const [x, z] = pit(i), m = k.cyl(0.47, 0.36, 0.06, '#4f3825', { p: B, x, z, y: 0.665, tap: `p${i}`, flat: 1 }); return m; });
-  const seeds = Array.from({ length: 56 }, (_, i) => { const m = k.ball(0.115, i % 3 ? C.flash : '#d2573a', { p: B }); m.scale.y = 0.7; return { m, p: Math.floor(i / 4), hop: 0, wait: 0, x: 0, z: 0, y: 0.8 }; }); let moves = 0;
-  const sow = i => { if (!pits[i]) i = pits.findIndex(n => n > 0); const q = seeds.filter(s => s.p === i); pits[i] = 0; q.forEach((s, j) => { s.p = (i + j + 1) % 14; pits[s.p]++; s.wait = j * 0.2; s.hop = 1; }); moves++; };
+  // The game: sow one by one, lift the next hollow and go on, until the next hollow is empty. Then the one after it, and the one opposite, are yours.
+  [1, -1].forEach(z => k.box(8.6, 0.14, 0.8, '#5f4630', { p: B, z: z * 2.3, r: 0.07 })); const mark = k.ring(0.5, 0.035, C.amber, { p: B, rx: Math.PI / 2, y: 0.72, glow: 1, flat: 1 });
+  const seeds = Array.from({ length: 56 }, (_, i) => { const m = k.ball(0.115, i % 3 ? C.flash : '#d2573a', { p: B }); m.scale.y = 0.7; return { m, p: Math.floor(i / 4), hop: 0, x: 0, z: 0, y: 0.8 }; }), YOU = 20, HOUSE = 21, HAND = 22;
+  const G = { turn: 0, at: -1, busy: false, wait: 0, won: 0, last: '', over: false }, total = p => seeds.filter(s => s.p === p).length, row = t => (t ? [7, 8, 9, 10, 11, 12, 13] : [0, 1, 2, 3, 4, 5, 6]);
+  const gain = from => { const b = pits.slice(); let i = from, hand = b[i], n = 0; b[i] = 0; for (;;) { while (hand) { i = (i + 1) % 14; b[i]++; hand--; } const next = (i + 1) % 14; if (!b[next] || ++n > 60) { const c = (next + 1) % 14; return b[c] + b[13 - c]; } i = next; hand = b[i]; b[i] = 0; } };
+  const pick = t => row(t).filter(i => pits[i]).sort((a, b) => gain(b) - gain(a))[0], lift = i => { seeds.forEach(s => { if (s.p === i) s.p = HAND; }); pits[i] = 0; G.at = i; };
+  const start = i => { if (G.busy || G.over || !pits[i]) return; G.busy = true; G.laps = 0; G.wait = 0.15; lift(i); };
+  const take = i => { let n = 0; seeds.forEach(s => { if (s.p === i) { s.p = G.turn ? HOUSE : YOU; s.hop = 1; n++; } }); pits[i] = 0; return n; };
+  const move = () => { const s = seeds.find(q => q.p === HAND), next = (G.at + 1) % 14; if (s) { s.p = G.at = next; s.hop = 1; pits[next]++; return 0.15; }
+    if (pits[next] && ++G.laps < 60) { lift(next); return 0.22; }
+    const c = (next + 1) % 14; G.won = take(c) + take(13 - c); G.last = G.turn; G.busy = false; G.turn = 1 - G.turn;
+    if (!row(G.turn).some(i => pits[i])) { G.over = true; pits.forEach((n, i) => { if (n) { G.turn = i > 6 ? 1 : 0; take(i); } }); G.turn = 0; } return 0.9; };
+  const finish = () => { for (let n = 0; n < 3000 && (G.busy || (G.turn && !G.over)); n++) { if (!G.busy) start(pick(1)); else move(); } G.wait = 0; };
+  const again = () => { seeds.forEach((s, i) => { s.p = Math.floor(i / 4); s.hop = 1; }); pits.fill(4); Object.assign(G, { turn: 0, busy: false, over: false, last: '', won: 0 }); };
   const S = [k.spring(1, 5), k.spring(0, 5), k.spring(0, 5), k.spring(0, 5)], spin = k.spring(0, 3); let step = 0, turnN = 0, door = 0, K0 = k.spring(-3.1, 1.8);
   return {
     steps: [
       { say: 'Eleven months with a lamp lit, and one without. In Aati, at the depth of the monsoon, the festivals stop.', act: () => (sound.on ? 'Quieten the rain' : 'Hear the rain'), view: { y: 0.7, zoom: 1.06, pitch: 0.7 } },
       { say: 'Kalenja, the one spirit who comes. House to house in the rain, carrying protection to every door.', act: 'Go to the next door', view: { y: 1.1, zoom: 1.05, yaw: 0.3, pitch: 0.46 } },
       { say: () => (c1.full.goal ? 'Aati Amavasya, before sunrise. Paaleda kashaya: bark, and genuinely bitter.' : c2.full.goal ? 'Bitterness taken. Then the mercy: warm Metteda Ganji, rice, fenugreek and jaggery.' : 'Bitter first, then warmth. The philosophy of the month in two cups.'), act: () => (c1.full.goal ? 'Drink the bitter one' : c2.full.goal ? 'Then the ganji' : 'Next year, again'), view: { y: 0.9, zoom: 1.12, yaw: 0.35, pitch: 0.62 } },
-      { say: () => (moves ? 'Pick any hollow. Its seeds are sown one by one into the next ones.' : 'Chennemane, for long grey afternoons. Tap a hollow to sow its seeds.'), act: 'Sow the seeds', view: { y: 0.3, zoom: 1.06, yaw: 0.35, pitch: 0.92 } },
+      { say: () => { if (G.over) { const y = total(YOU), h = total(HOUSE); return `${y > h ? 'You win' : y < h ? 'The house wins' : 'A draw'}, ${y} seeds to ${h}. The rain is still going.`; }
+        if (G.busy) return G.turn ? 'The house is sowing.' : 'Round it goes, until the next hollow is empty.'; if (G.turn) return `You took ${G.won}. Now the house plays.`;
+        return G.last === '' ? 'Chennemane, one of many ways to play it. The near row is yours: tap a hollow to sow its seeds.' : `The house took ${G.won}. You have ${total(YOU)}, the house has ${total(HOUSE)}. Your turn.`; }, act: () => (G.over ? 'Play again' : G.busy || G.turn ? 'Skip ahead' : 'Pick one for me'), view: { y: 0.3, zoom: 1.02, yaw: 0.35, pitch: 0.92 } },
     ],
     set(n) { step = n; S.forEach((s, i) => s.to(i === n ? 1 : 0)); rain.amount.to(n > 1 ? 0.45 : 1); if (n && sound.on) sound.set(false); if (n === 1) doors[door].open.to(1); },
-    tap(name, n) { if (n === 3 && name[0] === 'p') sow(+name.slice(1)); else this.act(n); },
-    act(n) { if (n === 0) sound.set(!sound.on); if (n === 1) { doors[door].open.to(0); door = (door + 1) % 3; K0.to(doors[door].x); doors[door].open.to(1); } if (n === 2) { if (c1.full.goal) c1.full.to(0); else if (c2.full.goal) c2.full.to(0); else { c1.full.to(1); c2.full.to(1); } } if (n === 3) { const m = Math.max(...pits); sow(pits.indexOf(m)); } },
+    tap(name, n) { if (n !== 3) this.act(n); else if (name[0] === 'p' && !G.turn && +name.slice(1) < 7) start(+name.slice(1)); },
+    act(n) { if (n === 0) sound.set(!sound.on); if (n === 1) { doors[door].open.to(0); door = (door + 1) % 3; K0.to(doors[door].x); doors[door].open.to(1); } if (n === 2) { if (c1.full.goal) c1.full.to(0); else if (c2.full.goal) c2.full.to(0); else { c1.full.to(1); c2.full.to(1); } } if (n === 3) { if (G.over) again(); else if (G.busy || G.turn) finish(); else start(pick(0)); } },
     tick(t, dt) {
       rain.fall(dt); [Y, V, T2, B].forEach((g, i) => { g.visible = S[i].x > 0.02; g.scale.setScalar(Math.max(0.001, S[i].x)); });
       stones.forEach(l => l?.flicker(t)); wheel.rotation.y = -Math.PI / 6 * 1 + Math.sin(t * 0.12) * 0.3; const a = Math.PI / 2 - wheel.rotation.y; tag.position.set(Math.cos(a) * 3.75, 1.35, Math.sin(a) * 3.75);
@@ -38,7 +52,8 @@ export default k => {
       K.position.x = K0.x; const go = Math.abs(K0.goal - K0.x) > 0.06; if (go) k.walk(man, t * 9, 0.55); else { man.hip.position.y = 0.78 + Math.abs(Math.sin(t * 4)) * 0.09; man.legL.rotation.x = Math.sin(t * 4) * 0.3; man.legR.rotation.x = -Math.sin(t * 4) * 0.3; man.armL.rotation.x = -1.4 - Math.sin(t * 4) * 0.4; } man.armR.rotation.x = -1.35; um.rotation.x = 1.35; K.rotation.y = go ? (K0.goal > K0.x ? 1.4 : -1.4) : Math.PI + Math.sin(t * 2) * 0.3;
       drops.forEach((d, i) => { const p = (t * 0.9 + i / 9) % 1; d.visible = !go; d.position.set(K0.x + Math.sin(i * 2.1) * p * 0.8, 1.3 + p * 1.1 - p * p * 2.2, 1.1 - p * 1.3); }); doors.forEach(d => { d.hinge.rotation.y = -d.open.x * 1.7; });
       [c1, c2].forEach((c, i) => { c.liquid.position.y = 0.14 + c.full.x * 1.55; c.liquid.scale.x = c.liquid.scale.z = 0.94 + c.full.x * 0.06; const tip = Math.sin(Math.min(1, Math.max(0, c.full.goal ? 0 : c.full.x)) * Math.PI); c.g.position.y = tip * 0.9; c.g.rotation.z = (i ? -1 : 1) * tip * 0.35; }); steam.forEach((s, i) => { const p = (t * 0.3 + i / 6) % 1; s.visible = c2.full.x > 0.5; s.position.set(1.6 + Math.sin(p * 5 + i) * 0.25, 2 + p * 2, Math.cos(i * 2) * 0.3); s.scale.setScalar(0.6 + p); });
-      const n = {}; seeds.forEach(s => { const j = n[s.p] = (n[s.p] ?? -1) + 1, [x, z] = pit(s.p), r = j ? 0.2 : 0, X = x + Math.cos(j * 1.9) * r, Z = z + Math.sin(j * 1.9) * r; if (!dt) { s.wait = s.hop = 0; s.x = X; s.z = Z; } s.wait -= dt; if (s.wait < 0) { const q = Math.min(1, dt * 7); s.x += (X - s.x) * q; s.z += (Z - s.z) * q; s.hop = Math.max(0, s.hop - dt * 2.4); } s.m.position.set(s.x, 0.8 + Math.floor(j / 6) * 0.12 + Math.sin(s.hop * Math.PI) * 0.9, s.z); });
+      if (step === 3) { if (!dt) finish(); else if ((G.busy || G.turn) && !G.over && (G.wait -= dt) <= 0) { if (G.busy) G.wait = move(); else start(pick(1)); } } mark.visible = G.busy; if (G.at >= 0) { const [x, z] = pit(G.at); mark.position.set(x, 0.72, z); }
+      const n = {}; seeds.forEach(s => { const j = n[s.p] = (n[s.p] ?? -1) + 1, side = s.p === YOU ? 1 : s.p === HOUSE ? -1 : 0, hand = s.p === HAND, [x, z] = side ? [-3.9 + (j % 27) * 0.3, side * 2.3 + (j > 26 ? 0.12 : -0.12)] : pit(hand ? G.at : s.p), r = side || !(j % 6) ? 0 : 0.21, a = (j % 6) * 1.257, X = x + Math.cos(a) * r, Z = z + Math.sin(a) * r, Y = side ? 0.2 : hand ? 1.7 : 0.8 + Math.floor(j / 6) * 0.13; if (!dt) { s.hop = 0; s.x = X; s.z = Z; s.y = Y; } const q = Math.min(1, dt * 12); s.x += (X - s.x) * q; s.z += (Z - s.z) * q; s.y += (Y - s.y) * q; s.hop = Math.max(0, s.hop - dt * 4); s.m.position.set(s.x, s.y + Math.sin(s.hop * Math.PI) * 0.45, s.z); });
     },
   };
 };
